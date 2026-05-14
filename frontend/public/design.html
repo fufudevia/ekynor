@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekynor — Design System & Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --o:#FF6B2C;--ol:#FF9560;--od:#E85520;--odim:rgba(255,107,44,.12);--odim2:rgba(255,107,44,.06);
+  --bg:#0A0C1A;--sb:#0D0F1E;--surf:#131628;--card:#181B2E;--card2:#1D2135;--elev:#222538;
+  --b:rgba(255,255,255,.07);--bs:rgba(255,255,255,.12);--bo:rgba(255,107,44,.3);
+  --t:#E8ECF5;--tm:#5E6882;--td:#3A3F5A;
+  --ok:#10B981;--okd:rgba(16,185,129,.12);
+  --warn:#F59E0B;--warnd:rgba(245,158,11,.12);
+  --err:#EF4444;--errd:rgba(239,68,68,.12);
+  --pu:#8B5CF6;--pud:rgba(139,92,246,.12);
+  --r:12px;--rs:8px;--rl:16px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ BRAND SECTION -->
+<div style="max-width:1100px;margin:0 auto;padding:60px 48px">
+
+  <!-- Label -->
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--tm);margin-bottom:32px">
+    Ekynor — Identité de marque
+  </div>
+
+  <!-- Logo cards row -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px">
+
+    <!-- Dark bg -->
+    <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--rl);padding:48px 32px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="display:flex;align-items:center;gap:11px">
+        <!-- LOGO SVG -->
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="og1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient>
+            <clipPath id="cf1"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath>
+          </defs>
+          <rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.22)" transform="rotate(-11 16.5 25.5)"/>
+          <rect x="17" y="9" width="27" height="27" rx="6" fill="url(#og1)"/>
+          <circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.92)" clip-path="url(#cf1)"/>
+          <path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.88)" clip-path="url(#cf1)"/>
+        </svg>
+        <span style="font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--t)">Eky<span style="color:var(--o)">nor</span></span>
+      </div>
+      <span style="font-size:11px;color:var(--tm)">Sur fond sombre</span>
+    </div>
+
+    <!-- Light bg -->
+    <div style="background:#F0F2FF;border:1px solid rgba(0,0,0,.08);border-radius:var(--rl);padding:48px 32px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="display:flex;align-items:center;gap:11px">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="og2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient>
+            <clipPath id="cf2"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath>
+          </defs>
+          <rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.18)" transform="rotate(-11 16.5 25.5)"/>
+          <rect x="17" y="9" width="27" height="27" rx="6" fill="url(#og2)"/>
+          <circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.95)" clip-path="url(#cf2)"/>
+          <path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.9)" clip-path="url(#cf2)"/>
+        </svg>
+        <span style="font-size:24px;font-weight:800;letter-spacing:-.04em;color:#0D0F1E">Eky<span style="color:var(--o)">nor</span></span>
+      </div>
+      <span style="font-size:11px;color:#7080A0">Sur fond clair</span>
+    </div>
+
+    <!-- Icon sizes -->
+    <div style="background:var(--elev);border:1px solid var(--b);border-radius:var(--rl);padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:16px">
+      <div style="display:flex;align-items:flex-end;gap:18px">
+        <div style="text-align:center">
+          <svg width="16" height="16" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="og3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient><clipPath id="cf3"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath></defs><rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.22)" transform="rotate(-11 16.5 25.5)"/><rect x="17" y="9" width="27" height="27" rx="6" fill="url(#og3)"/><circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.92)" clip-path="url(#cf3)"/><path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.88)" clip-path="url(#cf3)"/></svg>
+          <div style="font-size:9px;color:var(--tm);margin-top:6px">16px</div>
+        </div>
+        <div style="text-align:center">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="og4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient><clipPath id="cf4"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath></defs><rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.22)" transform="rotate(-11 16.5 25.5)"/><rect x="17" y="9" width="27" height="27" rx="6" fill="url(#og4)"/><circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.92)" clip-path="url(#cf4)"/><path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.88)" clip-path="url(#cf4)"/></svg>
+          <div style="font-size:9px;color:var(--tm);margin-top:6px">32px</div>
+        </div>
+        <div style="text-align:center">
+          <svg width="64" height="64" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="og5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient><clipPath id="cf5"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath></defs><rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.22)" transform="rotate(-11 16.5 25.5)"/><rect x="17" y="9" width="27" height="27" rx="6" fill="url(#og5)"/><circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.92)" clip-path="url(#cf5)"/><path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.88)" clip-path="url(#cf5)"/></svg>
+          <div style="font-size:9px;color:var(--tm);margin-top:6px">64px</div>
+        </div>
+      </div>
+      <span style="font-size:11px;color:var(--tm)">Icône seule — polyvalente</span>
+    </div>
+  </div>
+
+  <!-- Palette -->
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--tm);margin-bottom:16px">Palette de couleurs</div>
+  <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:48px">
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--o)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Orange</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#FF6B2C</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--ol)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Orange L.</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#FF9560</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--pu)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Violet</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#8B5CF6</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--bg)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Fond</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#0A0C1A</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--sb)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Sidebar</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#0D0F1E</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--card)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Carte</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#181B2E</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--ok)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Succès</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#10B981</div></div></div>
+    <div style="border-radius:var(--rs);overflow:hidden;border:1px solid var(--b)"><div style="height:52px;background:var(--err)"></div><div style="background:var(--card);padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--t)">Danger</div><div style="font-size:9px;color:var(--tm);font-family:monospace">#EF4444</div></div></div>
+  </div>
+
+  <!-- Typography -->
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--tm);margin-bottom:16px">Typographie — Inter</div>
+  <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--rl);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:20px">
+    <div>
+      <div style="font-size:9px;color:var(--tm);margin-bottom:12px;font-family:monospace">Display / 900 / -0.04em</div>
+      <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1.1;color:var(--t)">Ekynor</div>
+      <div style="font-size:9px;color:var(--tm);margin:20px 0 8px;font-family:monospace">Heading / 700 / -0.03em</div>
+      <div style="font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--t)">Dashboard</div>
+      <div style="font-size:9px;color:var(--tm);margin:16px 0 8px;font-family:monospace">Subheading / 600</div>
+      <div style="font-size:16px;font-weight:600;color:var(--t)">Doublons détectés</div>
+    </div>
+    <div>
+      <div style="font-size:9px;color:var(--tm);margin-bottom:12px;font-family:monospace">Body / 400 / 1.6</div>
+      <div style="font-size:14px;color:var(--t);line-height:1.65;max-width:320px">Ekynor analyse vos bibliothèques photos grâce à une signature multi-hash pour détecter les doublons avec précision, même recadrés ou retouchés.</div>
+      <div style="font-size:9px;color:var(--tm);margin:20px 0 8px;font-family:monospace">Label / 500 / uppercase</div>
+      <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--tm)">Confiance : HIGH</div>
+      <div style="font-size:9px;color:var(--tm);margin:16px 0 8px;font-family:monospace">Mono / data</div>
+      <div style="font-size:14px;font-family:monospace;color:var(--o)">47,832 images · 8,453 doublons</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ DASHBOARD SECTION -->
+<div style="padding:0 48px 80px;max-width:1400px;margin:0 auto">
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--tm);margin-bottom:20px;display:flex;align-items:center;gap:12px">
+    Dashboard UI
+    <div style="flex:1;height:1px;background:var(--b)"></div>
+  </div>
+
+  <!-- App shell -->
+  <div style="display:flex;height:860px;border-radius:20px;overflow:hidden;border:1px solid var(--bs);box-shadow:0 40px 120px rgba(0,0,0,.6)">
+
+    <!-- ── SIDEBAR ── -->
+    <aside style="width:240px;flex-shrink:0;background:var(--sb);border-right:1px solid var(--b);display:flex;flex-direction:column;overflow:hidden">
+
+      <!-- Logo -->
+      <div style="padding:20px 20px 16px;border-bottom:1px solid var(--b)">
+        <div style="display:flex;align-items:center;gap:9px">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="ogsb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2C"/><stop offset="100%" stop-color="#FFA06B"/></linearGradient><clipPath id="cfsb"><rect x="17" y="9" width="27" height="27" rx="6"/></clipPath></defs><rect x="3" y="12" width="27" height="27" rx="6" fill="rgba(255,107,44,.22)" transform="rotate(-11 16.5 25.5)"/><rect x="17" y="9" width="27" height="27" rx="6" fill="url(#ogsb)"/><circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.92)" clip-path="url(#cfsb)"/><path d="M17 36 L25 24 L30 29 L35 21 L44 36Z" fill="rgba(255,255,255,.88)" clip-path="url(#cfsb)"/></svg>
+          <span style="font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--t)">Eky<span style="color:var(--o)">nor</span></span>
+        </div>
+      </div>
+
+      <!-- Workspace -->
+      <div style="margin:12px 10px 8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surf);border:1px solid var(--b);border-radius:var(--rs);padding:9px 11px;cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:24px;height:24px;border-radius:5px;background:linear-gradient(135deg,var(--o),var(--ol));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">EK</div>
+            <span style="font-size:12.5px;font-weight:600;color:var(--t)">Mon Espace</span>
+          </div>
+          <span style="color:var(--tm);font-size:11px">⇅</span>
+        </div>
+      </div>
+
+      <!-- Nav MAIN -->
+      <div style="padding:4px 0 0">
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--td);padding:8px 20px 6px">Main</div>
+
+        <!-- Dashboard active -->
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);background:var(--odim);border:1px solid var(--bo);color:var(--o);cursor:pointer;position:relative">
+          <div style="position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:3px;height:17px;background:var(--o);border-radius:0 3px 3px 0"></div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span style="font-size:13px;font-weight:600">Dashboard</span>
+        </div>
+
+        <!-- Scanner -->
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span style="font-size:13px;font-weight:500">Scanner</span>
+          <span style="margin-left:auto;background:var(--odim);color:var(--o);font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:999px">Nouveau</span>
+        </div>
+
+        <!-- Results -->
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span style="font-size:13px;font-weight:500">Résultats</span>
+        </div>
+
+        <!-- History -->
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span style="font-size:13px;font-weight:500">Historique</span>
+        </div>
+
+        <!-- Reports + chevron -->
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span style="font-size:13px;font-weight:500">Rapports</span>
+          <span style="margin-left:auto;font-size:9px;color:var(--td)">›</span>
+        </div>
+
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--td);padding:14px 20px 6px">Paramètres</div>
+
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span style="font-size:13px;font-weight:500">Abonnement</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          <span style="font-size:13px;font-weight:500">Réglages</span>
+          <span style="margin-left:auto;font-size:9px;color:var(--td)">›</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 18px;margin:1px 8px;border-radius:var(--rs);color:var(--tm);cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span style="font-size:13px;font-weight:500">Aide</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div style="margin-top:auto;padding:12px 10px 10px;border-top:1px solid var(--b)">
+        <!-- Dark mode toggle -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tm)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            Mode sombre
+          </div>
+          <div style="width:32px;height:17px;background:var(--o);border-radius:999px;position:relative">
+            <div style="position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff"></div>
+          </div>
+        </div>
+
+        <!-- Upgrade banner -->
+        <div style="background:linear-gradient(135deg,rgba(255,107,44,.1),rgba(139,92,246,.07));border:1px solid rgba(255,107,44,.2);border-radius:var(--rs);padding:14px 12px">
+          <div style="font-size:12px;color:var(--tm);margin-bottom:4px">
+            Passez à <span style="display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--o),var(--pu));color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:3px">Premium</span>
+          </div>
+          <div style="font-size:11px;color:var(--tm);margin-bottom:10px">Votre plan expire dans <strong style="color:var(--o)">18 jours</strong></div>
+          <button style="width:100%;padding:9px;background:linear-gradient(135deg,var(--o),var(--ol));border:none;border-radius:6px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Upgrader maintenant</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div style="flex:1;background:var(--bg);display:flex;flex-direction:column;overflow:hidden">
+
+      <!-- Topbar -->
+      <div style="height:58px;border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 26px;gap:14px;flex-shrink:0;background:rgba(13,15,30,.6);backdrop-filter:blur(12px)">
+        <span style="font-size:17px;font-weight:700;letter-spacing:-.025em;color:var(--t);flex:1">Dashboard</span>
+
+        <!-- Avatars -->
+        <div style="display:flex;align-items:center">
+          <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">A</div>
+          <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:linear-gradient(135deg,#10b981,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;margin-left:-8px">B</div>
+          <div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:var(--odim);border-color:var(--bo);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--o);margin-left:-8px">+2</div>
+        </div>
+        <span style="font-size:16px;color:var(--tm);cursor:pointer">+</span>
+
+        <!-- Notif -->
+        <div style="width:32px;height:32px;border-radius:var(--rs);background:var(--surf);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <div style="position:absolute;top:-4px;right:-4px;background:var(--err);color:#fff;font-size:8px;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)">24</div>
+        </div>
+
+        <!-- Search -->
+        <div style="display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--b);border-radius:var(--rs);padding:6px 12px;min-width:200px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span style="font-size:12.5px;color:var(--tm);flex:1">Rechercher…</span>
+          <span style="font-size:10px;color:var(--td);background:var(--elev);padding:2px 5px;border-radius:4px;font-family:monospace;border:1px solid var(--b)">⌘K</span>
+        </div>
+
+        <!-- User -->
+        <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pu),var(--o));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;flex-shrink:0">F</div>
+      </div>
+
+      <!-- Scrollable content -->
+      <div style="flex:1;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:18px">
+
+        <!-- STATS -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+
+          <!-- Stat 1 -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:12px">
+            <div style="width:36px;height:36px;border-radius:var(--rs);background:var(--odim);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--o)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--tm);margin-bottom:4px">Images analysées</div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--t);line-height:1">47 832</div>
+              <div style="font-size:11px;font-weight:600;color:var(--ok);display:flex;align-items:center;gap:3px;margin-top:4px">↑ 12% ce mois</div>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:12px">
+            <div style="width:36px;height:36px;border-radius:var(--rs);background:var(--errd);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--err)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--tm);margin-bottom:4px">Doublons trouvés</div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--t);line-height:1">8 453</div>
+              <div style="font-size:11px;font-weight:600;color:var(--err);display:flex;align-items:center;gap:3px;margin-top:4px">↑ 7% ce mois</div>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:12px">
+            <div style="width:36px;height:36px;border-radius:var(--rs);background:var(--okd);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--tm);margin-bottom:4px">Espace économisé</div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--t);line-height:1">47.2 GB</div>
+              <div style="font-size:11px;font-weight:600;color:var(--ok);display:flex;align-items:center;gap:3px;margin-top:4px">↑ 23% ce mois</div>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:16px 18px;display:flex;align-items:flex-start;gap:12px">
+            <div style="width:36px;height:36px;border-radius:var(--rs);background:var(--pud);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pu)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--tm);margin-bottom:4px">Scans ce mois</div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--t);line-height:1">8 <span style="font-size:14px;font-weight:500;color:var(--tm)">/ 50</span></div>
+              <div style="font-size:11px;font-weight:600;color:var(--tm);margin-top:4px">Plan Pro</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:12px">
+
+          <!-- Bar chart card -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:18px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--t)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                Activité des scans
+              </div>
+              <div style="display:flex;gap:2px;background:var(--elev);border-radius:var(--rs);padding:3px">
+                <div style="font-size:11px;padding:4px 10px;border-radius:5px;background:var(--card);color:var(--t);font-weight:500">Mensuel</div>
+                <div style="font-size:11px;padding:4px 10px;border-radius:5px;color:var(--tm);cursor:pointer">Trim.</div>
+                <div style="font-size:11px;padding:4px 10px;border-radius:5px;color:var(--tm);cursor:pointer">Annuel</div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div style="display:flex;gap:16px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:2px;background:var(--o)"></div>Scans lancés</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:2px;background:var(--pu)"></div>Doublons détectés</div>
+            </div>
+
+            <!-- Bars -->
+            <div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:20px;position:relative">
+              <!-- Y-axis ticks (subtle) -->
+
+              <!-- Month bars -->
+              <!-- Jan -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:45%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:38%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Jan</div>
+              </div>
+              <!-- Feb -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:60%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:52%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Fév</div>
+              </div>
+              <!-- Mar -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:40%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:33%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Mar</div>
+              </div>
+              <!-- Apr - ACTIVE with tooltip -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative">
+                <div style="position:absolute;top:-72px;left:50%;transform:translateX(-50%);background:var(--elev);border:1px solid var(--bs);border-radius:var(--rs);padding:9px 11px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4);min-width:130px;z-index:10">
+                  <div style="font-size:10px;color:var(--tm);margin-bottom:5px">Avril 2025</div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--t);margin-bottom:3px"><div style="width:7px;height:7px;border-radius:2px;background:var(--o)"></div>18 scans</div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--t)"><div style="width:7px;height:7px;border-radius:2px;background:var(--pu)"></div>1 247 doublons</div>
+                </div>
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:78%;background:var(--o);border-radius:3px 3px 0 0;box-shadow:0 0 12px rgba(255,107,44,.4)"></div>
+                  <div style="width:43%;height:68%;background:var(--pu);border-radius:3px 3px 0 0;box-shadow:0 0 8px rgba(139,92,246,.3)"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--o);margin-top:6px;font-weight:600">Avr</div>
+              </div>
+              <!-- May -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:55%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:48%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Mai</div>
+              </div>
+              <!-- Jun -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:85%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:74%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Jun</div>
+              </div>
+              <!-- Jul -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:70%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:62%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Juil</div>
+              </div>
+              <!-- Aug -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end">
+                <div style="width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100px">
+                  <div style="width:43%;height:62%;background:rgba(255,107,44,.25);border-radius:3px 3px 0 0"></div>
+                  <div style="width:43%;height:55%;background:rgba(139,92,246,.2);border-radius:3px 3px 0 0"></div>
+                </div>
+                <div style="font-size:9.5px;color:var(--td);margin-top:6px">Août</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Donut chart card -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:18px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--t)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Types de doublons
+              </div>
+              <span style="font-size:12px;color:var(--o);font-weight:600;cursor:pointer">Voir tout</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:20px">
+              <!-- Donut -->
+              <div style="position:relative;width:120px;height:120px;flex-shrink:0">
+                <div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--o) 0deg 245deg,var(--pu) 245deg 317deg,var(--ok) 317deg 346deg,var(--warn) 346deg 360deg)"></div>
+                <div style="position:absolute;inset:24px;background:var(--card);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                  <div style="font-size:9px;color:var(--tm);text-align:center;line-height:1.3">Total<br>doublons</div>
+                  <div style="font-size:15px;font-weight:800;color:var(--t);letter-spacing:-.02em">8 453</div>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div style="display:flex;flex-direction:column;gap:9px;flex:1">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px">
+                  <div style="display:flex;align-items:center;gap:6px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:50%;background:var(--o)"></div>JPEG</div>
+                  <span style="font-weight:700;color:var(--t)">68%</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px">
+                  <div style="display:flex;align-items:center;gap:6px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:50%;background:var(--pu)"></div>PNG</div>
+                  <span style="font-weight:700;color:var(--t)">20%</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px">
+                  <div style="display:flex;align-items:center;gap:6px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></div>RAW</div>
+                  <span style="font-weight:700;color:var(--t)">8%</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px">
+                  <div style="display:flex;align-items:center;gap:6px;color:var(--tm)"><div style="width:8px;height:8px;border-radius:50%;background:var(--warn)"></div>Autre</div>
+                  <span style="font-weight:700;color:var(--t)">4%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:12px">
+
+          <!-- Recent scans -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:18px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--t)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Activité récente
+              </div>
+              <span style="font-size:12px;color:var(--o);font-weight:600;cursor:pointer">Voir tout</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <!-- Item 1 -->
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer">
+                <div style="width:30px;height:30px;border-radius:var(--rs);background:var(--odim);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--o)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Scan #2048</div>
+                  <div style="font-size:11px;color:var(--tm)">Vacances 2024 · 12 Avr 25</div>
+                </div>
+                <span style="font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--okd);color:var(--ok);flex-shrink:0">Terminé</span>
+              </div>
+
+              <!-- Item 2 -->
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer">
+                <div style="width:30px;height:30px;border-radius:var(--rs);background:var(--warnd);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--t)">Alerte disque bas</div>
+                  <div style="font-size:11px;color:var(--tm)">MacBook Air M2 · 10 Avr 25</div>
+                </div>
+                <span style="font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--warnd);color:var(--warn);flex-shrink:0">Alerte</span>
+              </div>
+
+              <!-- Item 3 -->
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer">
+                <div style="width:30px;height:30px;border-radius:var(--rs);background:var(--pud);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--pu)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--t)">Scan #2047</div>
+                  <div style="font-size:11px;color:var(--tm)">Screenshots · 8 Avr 25</div>
+                </div>
+                <span style="font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--okd);color:var(--ok);flex-shrink:0">Terminé</span>
+              </div>
+
+              <!-- Item 4 -->
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer">
+                <div style="width:30px;height:30px;border-radius:var(--rs);background:var(--surf);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--t)">Mise à jour système</div>
+                  <div style="font-size:11px;color:var(--tm)">Version 1.2.1 · 2 Avr 25</div>
+                </div>
+                <span style="font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surf);color:var(--tm);flex-shrink:0">Système</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top duplicate groups table -->
+          <div style="background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:18px 20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--t)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--tm)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Top groupes de doublons
+              </div>
+              <div style="display:flex;gap:6px">
+                <button style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--tm);background:var(--elev);border:1px solid var(--b);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  Trier
+                </button>
+                <button style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--tm);background:var(--elev);border:1px solid var(--b);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                  Filtrer
+                </button>
+              </div>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse">
+              <thead>
+                <tr>
+                  <th style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);padding:0 8px 9px;text-align:left;border-bottom:1px solid var(--b)">Groupe</th>
+                  <th style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);padding:0 8px 9px;text-align:left;border-bottom:1px solid var(--b)">Doublons</th>
+                  <th style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);padding:0 8px 9px;text-align:left;border-bottom:1px solid var(--b)">Similarité</th>
+                  <th style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);padding:0 8px 9px;text-align:right;border-bottom:1px solid var(--b)">Espace gaspillé</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Row 1 -->
+                <tr>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);vertical-align:middle">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="width:28px;height:28px;border-radius:5px;background:linear-gradient(135deg,var(--o),var(--ol));display:flex;align-items:center;justify-content:center;font-size:11px">🏖️</div>
+                      <div>
+                        <div style="font-size:12.5px;font-weight:600;color:var(--t)">Vacances 2024</div>
+                        <div style="font-size:10.5px;color:var(--tm)">IMG_0234.jpg</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);font-size:12.5px;color:var(--t);font-weight:600">6 200</td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b)">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="flex:1;height:4px;background:var(--elev);border-radius:999px;overflow:hidden;min-width:50px"><div style="height:100%;width:99%;background:linear-gradient(90deg,var(--o),var(--ol));border-radius:999px"></div></div>
+                      <span style="font-size:12px;font-weight:700;color:var(--t);min-width:30px">99%</span>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);text-align:right;font-size:12.5px;font-weight:700;color:var(--err)">4.8 GB</td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);vertical-align:middle">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="width:28px;height:28px;border-radius:5px;background:var(--pud);border:1px solid var(--b);display:flex;align-items:center;justify-content:middle;font-size:11px;justify-content:center">📱</div>
+                      <div>
+                        <div style="font-size:12.5px;font-weight:600;color:var(--t)">Screenshots</div>
+                        <div style="font-size:10.5px;color:var(--tm)">screen_001.png</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);font-size:12.5px;color:var(--t);font-weight:600">1 020</td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b)">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="flex:1;height:4px;background:var(--elev);border-radius:999px;overflow:hidden;min-width:50px"><div style="height:100%;width:97%;background:linear-gradient(90deg,var(--o),var(--ol));border-radius:999px"></div></div>
+                      <span style="font-size:12px;font-weight:700;color:var(--t);min-width:30px">97%</span>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);text-align:right;font-size:12.5px;font-weight:700;color:var(--warn)">1.2 GB</td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);vertical-align:middle">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="width:28px;height:28px;border-radius:5px;background:var(--okd);display:flex;align-items:center;justify-content:center;font-size:11px">💬</div>
+                      <div>
+                        <div style="font-size:12.5px;font-weight:600;color:var(--t)">WhatsApp</div>
+                        <div style="font-size:10.5px;color:var(--tm)">WA0001.jpg</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);font-size:12.5px;color:var(--t);font-weight:600">1 500</td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b)">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="flex:1;height:4px;background:var(--elev);border-radius:999px;overflow:hidden;min-width:50px"><div style="height:100%;width:94%;background:linear-gradient(90deg,var(--o),var(--ol));border-radius:999px"></div></div>
+                      <span style="font-size:12px;font-weight:700;color:var(--t);min-width:30px">94%</span>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;border-bottom:1px solid var(--b);text-align:right;font-size:12.5px;font-weight:700;color:var(--warn)">2.1 GB</td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                  <td style="padding:10px 8px;vertical-align:middle">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="width:28px;height:28px;border-radius:5px;background:var(--surf);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:11px">📂</div>
+                      <div>
+                        <div style="font-size:12.5px;font-weight:600;color:var(--t)">Téléchargements</div>
+                        <div style="font-size:10.5px;color:var(--tm)">doc_v1.pdf</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;font-size:12.5px;color:var(--t);font-weight:600">850</td>
+                  <td style="padding:10px 8px">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="flex:1;height:4px;background:var(--elev);border-radius:999px;overflow:hidden;min-width:50px"><div style="height:100%;width:100%;background:linear-gradient(90deg,var(--o),var(--ol));border-radius:999px"></div></div>
+                      <span style="font-size:12px;font-weight:700;color:var(--t);min-width:30px">100%</span>
+                    </div>
+                  </td>
+                  <td style="padding:10px 8px;text-align:right;font-size:12.5px;font-weight:700;color:var(--tm)">890 MB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div><!-- end main -->
+  </div><!-- end app-shell -->
+</div><!-- end dashboard section -->
+
+</body>
+</html>
